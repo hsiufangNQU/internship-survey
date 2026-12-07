@@ -25,12 +25,8 @@ body{margin:0}
   --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#121816; --surface:#1a2220; --ink:#e4ebe7; --muted:#9aa8a3; --line:#2e3a37;
-  --accent:#6fbfa9; --accent-soft:#1f3530; --ochre:#e0a64a; --ochre-soft:#3a2f1c; --danger:#e07a6a; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#121816; --surface:#1a2220; --ink:#e4ebe7; --muted:#9aa8a3; --line:#2e3a37;
-  --accent:#6fbfa9; --accent-soft:#1f3530; --ochre:#e0a64a; --ochre-soft:#3a2f1c; --danger:#e07a6a; color-scheme:dark}
+/* 固定使用淺色介面 */
+:root{color-scheme:light}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7}
 .wrap{max-width:760px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:24px}
@@ -132,7 +128,7 @@ details>summary{cursor:pointer;font-weight:500}
   <div id="status" class="notice" hidden></div>
   <form id="form" novalidate></form>
   <section id="fallback" hidden aria-live="polite"></section>
-  <p class="privacy">本問卷不需登入、不收集學號與姓名。回覆只會送到承辦老師的 Google 試算表。</p>
+  <p class="privacy">本問卷不需登入，只收集學號、不收集姓名。回覆只會送到承辦老師的 Google 試算表。</p>
 </div>
 <script>
 
@@ -146,12 +142,7 @@ const lk=(id,label)=>({id,type:"likert",label,req:true});
 
 const SECTIONS=[
  {no:"基本",title:"基本資料",desc:"方便彙整時分類，僅供承辦老師使用。",items:[
-   {id:"course",type:"radio",label:"實習科目",req:true,opts:["內外科護理學實習I","內外科護理學實習II"]},
-   {id:"dateStart",type:"date",group:"dates",label:"實習起訖時間：開始日期",req:true},
-   {id:"dateEnd",type:"date",group:"dates",label:"實習起訖時間：結束日期",req:true},
-   {id:"org",type:"text",label:"實習醫院",req:true,ph:""},
-   {id:"unit",type:"text",label:"實習單位",req:true,ph:"例：7A 骨科病房"},
-   {id:"teacher",type:"text",label:"實習指導教師姓名",req:true,ph:""},
+   {id:"studentId",type:"text",label:"學號",req:true,ph:"請輸入你的學號"},
  ]},
  {no:"A",title:"科目目標達成程度",desc:"學生自我評價：你在「外科護理學實習」科目目標的達成程度。分數越高表示達成程度越高。",items:[
    sc("a1","運用基礎生物醫學科學與內外科相關護理學知識，正確且安全地執行護理照護技能。",S_PCT),
